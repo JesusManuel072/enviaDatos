@@ -43,7 +43,10 @@ public class envio extends HttpServlet {
             in.close();
 
             // Respuesta al navegador
-            response.setContentType("text/plain");
+           // response.setContentType("text/plain");
+		   response.setContentType("text/html");
+
+
             response.getWriter().println("Código de respuesta del PHP: " + code);
             response.getWriter().println("Respuesta del servidor PHP: " + respuestaPHP.toString());
 
