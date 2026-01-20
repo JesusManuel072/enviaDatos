@@ -1,0 +1,273 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 264241152 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3631), pid=3004, tid=29680
+#
+# JRE version:  (22.0.2+11) (build )
+# Java VM: OpenJDK 64-Bit Server VM (22.0.2+11, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:+ShowCodeDetailsInExceptionMessages Main
+
+Host: 13th Gen Intel(R) Core(TM) i7-1360P, 16 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.7309)
+Time: Sun Dec 28 21:11:10 2025 Hora estándar romance elapsed time: 1.118671 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000152853bf600):  JavaThread "Unknown thread" [_thread_in_vm, id=29680, stack(0x0000000787b00000,0x0000000787c00000) (1024K)]
+
+Stack: [0x0000000787b00000,0x0000000787c00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6f11f9]  (no source info available)
+V  [jvm.dll+0x8d5323]  (no source info available)
+V  [jvm.dll+0x8d758e]  (no source info available)
+V  [jvm.dll+0x8d7c73]  (no source info available)
+V  [jvm.dll+0x28a996]  (no source info available)
+V  [jvm.dll+0x6ed7e5]  (no source info available)
+V  [jvm.dll+0x6e215a]  (no source info available)
+V  [jvm.dll+0x36584a]  (no source info available)
+V  [jvm.dll+0x36dd46]  (no source info available)
+V  [jvm.dll+0x3bfe0e]  (no source info available)
+V  [jvm.dll+0x3c00b8]  (no source info available)
+V  [jvm.dll+0x33873c]  (no source info available)
+V  [jvm.dll+0x3393d8]  (no source info available)
+V  [jvm.dll+0x89c3ec]  (no source info available)
+V  [jvm.dll+0x3cd271]  (no source info available)
+V  [jvm.dll+0x88507c]  (no source info available)
+V  [jvm.dll+0x466a5e]  (no source info available)
+V  [jvm.dll+0x4689b1]  (no source info available)
+C  [jli.dll+0x52a3]  (no source info available)
+C  [ucrtbase.dll+0x37b0]  (no source info available)
+C  [KERNEL32.DLL+0x2e8d7]  (no source info available)
+C  [ntdll.dll+0x8c53c]  (no source info available)
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffdf58dd320, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000001528542b640 WorkerThread "GC Thread#0"                     [id=28932, stack(0x0000000787c00000,0x0000000787d00000) (1024K)]
+  0x000001528543cf00 ConcurrentGCThread "G1 Main Marker"            [id=5008, stack(0x0000000787d00000,0x0000000787e00000) (1024K)]
+  0x000001528543e0c0 WorkerThread "G1 Conc#0"                       [id=20752, stack(0x0000000787e00000,0x0000000787f00000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffdf4fbc167]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffdf5962290] Heap_lock - owner thread: 0x00000152853bf600
+
+Heap address: 0x00000004d8800000, size: 4020 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+
+Heap:
+ garbage-first heap   total reserved 4116480K, committed 0K, used 0K [0x00000004d8800000, 0x00000005d3c00000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffdf53bdbc9]
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.022 Loaded shared library C:\Program Files\BellSoft\LibericaJDK-22\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff755830000 - 0x00007ff75583e000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\java.exe
+0x00007ffecd5c0000 - 0x00007ffecd827000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffecc460000 - 0x00007ffecc529000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffeca9d0000 - 0x00007ffecadbf000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffecadd0000 - 0x00007ffecaf1b000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffeb7c30000 - 0x00007ffeb7c47000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\jli.dll
+0x00007ffeb7ac0000 - 0x00007ffeb7adb000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\VCRUNTIME140.dll
+0x00007ffecc120000 - 0x00007ffecc2e5000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffeae2b0000 - 0x00007ffeae543000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044\COMCTL32.dll
+0x00007ffecb050000 - 0x00007ffecb077000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffecb4c0000 - 0x00007ffecb4eb000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffecc3b0000 - 0x00007ffecc459000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffecaf20000 - 0x00007ffecb04c000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffeca890000 - 0x00007ffeca933000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffecce70000 - 0x00007ffeccea1000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffeb78e0000 - 0x00007ffeb78ec000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\vcruntime140_1.dll
+0x00007ffe15280000 - 0x00007ffe1530e000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\msvcp140.dll
+0x00007ffdf4c70000 - 0x00007ffdf5a44000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\server\jvm.dll
+0x00007ffecd470000 - 0x00007ffecd524000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffecd140000 - 0x00007ffecd1e6000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffecbe80000 - 0x00007ffecbf98000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffecbfa0000 - 0x00007ffecc014000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffeca570000 - 0x00007ffeca5ce000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffec1dc0000 - 0x00007ffec1df5000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffeae620000 - 0x00007ffeae62b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffeca550000 - 0x00007ffeca564000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffec9480000 - 0x00007ffec949b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffeb78d0000 - 0x00007ffeb78da000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\jimage.dll
+0x00007ffec7870000 - 0x00007ffec7ab2000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffecbad0000 - 0x00007ffecbe55000 	C:\WINDOWS\System32\combase.dll
+0x00007ffecb3e0000 - 0x00007ffecb4b6000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffeadd10000 - 0x00007ffeadd4c000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffecb140000 - 0x00007ffecb1e5000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffeb4ca0000 - 0x00007ffeb4cbe000 	C:\Program Files\BellSoft\LibericaJDK-22\bin\java.dll
+0x00007ffecc530000 - 0x00007ffeccc83000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffecb1f0000 - 0x00007ffecb35a000 	C:\WINDOWS\System32\wintypes.dll
+0x00007ffecceb0000 - 0x00007ffecd047000 	C:\WINDOWS\System32\ole32.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\BellSoft\LibericaJDK-22\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044;C:\Program Files\BellSoft\LibericaJDK-22\bin\server
+
+VM Arguments:
+jvm_args: -XX:+ShowCodeDetailsInExceptionMessages 
+java_command: Main
+java_class_path (initial): C:\Users\grono\AppData\Roaming\Code\User\workspaceStorage\ddf7a1f007530bdbfcdb7d5607ed0a75\redhat.java\jdt_ws\microservicios_91e832fd\bin;c:\wamp64\www\microservicios\lib\gson-2.11.0.jar;c:\wamp64\www\microservicios\lib\gson-2.11.0-javadoc.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4215275520                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 7602480                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122027880                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122027880                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool ShowCodeDetailsInExceptionMessages       = true                                   {manageable} {command line}
+   size_t SoftMaxHeapSize                          = 4215275520                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\BellSoft\LibericaJDK-22\
+PATH=C:\Program Files\WindowsApps\Microsoft.PowerShell_7.5.4.0_x64__8wekyb3d8bbwe;c:\Users\grono\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\grono\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Program Files\BellSoft\LibericaJDK-22\bin\;C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\AutoFirma\AutoFirma;C:\Program Files\CodeBlocks\MinGW\bin\gcc.exe;C:\Program Files\dotnet\;C:\Program Files (x86)\Incredibuild;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\CodeBlocks\MinGW\bin\g++.exe;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat;C:\msys64\ucrt64\bin;C:\Program Files\Java\apache-maven-3.9.9\bin;C:\Users\grono\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\grono\AppData\Local\Programs\Python\Python313;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Users\grono\.cargo\bin;C:\Users\grono\AppData\Local\Microsoft\WindowsApps;C:\Users\grono\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\DataGrip 2022.1.4\bin;;C:\Program Files\CodeBlocks\MinGW\bin\gcc.exe;C:\Users\grono\AppData\Local\Microsoft\WinGet\Packages\Schniz.fnm_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\grono\.dotnet\tools;C:\Program Files\CodeBlocks\MinGW\bin\g++.exe;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat;C:\msys64\ucrt64\bin\gcc.exe;C:\msys64\ucrt64\bin;C:\msys64\ucrt64\bin\g++.exe;C:\Program Files\Java\apache-maven-3.9.9\bin;C:\Users\grono\AppData\Local\Programs\Python\Python313\python.exe;C:\Users\grono\AppData\Local\Programs\Python\Python313\Scripts\pip.exe;C:\Users\grono\AppData\Roaming\npm;C:\MinGW\bin;C:\Program Files\Git\mingw64\bin\git.exe;C:\Program Files\Git\mingw64\bin;C:\Users\grono\AppData\Local\Microsoft\WinGet\Links;c:\Users\grono\.vscode\extensions\vscjava.vscode-java-debug-0.58.4\bundled\scripts\noConfigScripts
+USERNAME=grono
+LANG=en_US.UTF-8
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+TMP=C:\Users\grono\AppData\Local\Temp
+TEMP=C:\Users\grono\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.7309)
+OS uptime: 0 days 0:50 hours
+Hyper-V role detected
+
+CPU: total 16 (initial active 16) (8 cores per cpu, 2 threads per core) family 6 model 186 stepping 2 microcode 0x410e, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, f16c, cet_ibt, cet_ss
+Processor Information for processor 0
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 1
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 2
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 3
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 4
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 5
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 6
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 7
+  Max Mhz: 2200, Current Mhz: 1466, Mhz Limit: 2200
+Processor Information for processor 8
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 9
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 10
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 11
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 12
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 13
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 14
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 15
+  Max Mhz: 2200, Current Mhz: 1500, Mhz Limit: 1584
+
+Memory: 4k page, system-wide physical 16074M (3958M free)
+TotalPageFile size 16074M (AvailPageFile size 79M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 71M, peak: 323M
+
+vm_info: OpenJDK 64-Bit Server VM (22.0.2+11) for windows-amd64 JRE (22.0.2+11), built on 2024-07-11T22:40:54Z by "hudson" with MS VC++ 17.1 (VS2022)
+
+END.
