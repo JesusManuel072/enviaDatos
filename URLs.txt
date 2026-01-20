@@ -1,0 +1,13 @@
+http://localhost:8080/envioDatos/index.jsp
+
+aquí hay que recordar que java se compila para que tomcat interprete los .class
+
+endpoint:
+
+http://localhost:8080/envioDatos/envia
+
+envia datos a un fichero de php y java los recibe y los procesa
+
+nota: tienes que tener dos servidores activos, el de tomcat y el de php (wampp , XAMPP), los ficheros java estarán en el de tomcat y los de php en el de wampp por ejemplo
+
+la carpeta microservicios ponla en el servidor wampp y arráncalo al mismo tiempo que el tomcat para que el proyecto funcione, porque en ella se encuentra el fichero receptor.php al que va a llamar
